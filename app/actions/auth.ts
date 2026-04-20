@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 
+import { getSiteUrl } from "@/lib/site-url";
 import { authSchema } from "@/lib/validations";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -57,10 +58,12 @@ export async function signUpAction(formData: FormData) {
   }
 
   const supabase = createSupabaseServerClient();
+  const siteUrl = await getSiteUrl();
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
+      emailRedirectTo: `${siteUrl}/auth`,
       data: {
         full_name: parsed.data.fullName ?? ""
       }
