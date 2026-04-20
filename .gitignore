@@ -1,0 +1,10 @@
+.next
+node_modules
+.qodo
+.env
+.env.local
+.env.production
+*.log
+coverage
+dist
+*.tsbuildinfo
